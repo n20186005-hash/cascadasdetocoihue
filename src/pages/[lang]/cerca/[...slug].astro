@@ -28,7 +28,7 @@ const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeUR
 const route = place ? `cerca/${place[0]}` : 'cerca';
 ---
 
-<BaseLayout title={title} description={description} path={route} langs={subpageLangs} image={image}>
+<BaseLayout title={title} description={description} path={route} langs={subpageLangs} image={image} imageAlt={title} waterfallGeo={false}>
   <article class="section-padding" style="background: var(--bg-primary); color: var(--text-primary);">
     <div class="max-w-4xl mx-auto px-4 space-y-8">
       <nav class="text-sm">
@@ -50,7 +50,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           <section class="rounded-2xl p-6 border" style="background: var(--card-bg); border-color: var(--border-color);">
             <h2 class="font-display text-2xl font-semibold">{words[5]}</h2>
             <p>{words[10]}</p>
-            <dl class="mt-3"><dt class="font-semibold">{words[4]}</dt><dd>{place[1]}, Dalcahue, Chiloé, Los Lagos, Chile</dd></dl>
+            <dl class="mt-3"><dt class="font-semibold">{words[4]}</dt><dd>{[...new Set([place[1], 'Dalcahue'])].join(', ')}, Chiloé, Los Lagos, Chile</dd></dl>
           </section>
           <section>
             <h2 class="font-display text-2xl font-semibold">{words[2]}</h2>
