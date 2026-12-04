@@ -216,7 +216,7 @@ export const nearbyPlaces = [
     [
       "En el centro de Castro, fija la Plaza de Armas como punto de partida. Visita primero la iglesia y continúa después hacia el borde costero por las calles del centro.",
       "In central Castro, start from Plaza de Armas. Visit the church first and then walk through the streets towards the waterfront.",
-      "在卡斯特罗市中心从武器广场出发，先看教堂，再穿过市中心街道向滨水区步行。"
+      "在卡斯特罗市中心从武器广场出发。先看教堂，再穿过市中心街道向滨水区步行。"
     ]
   ],
   [
@@ -256,7 +256,7 @@ export const nearbyPlaces = [
     [
       "Sal de Castro hacia el sur y toma el acceso local a Nercón. Deja la carretera principal y termina el recorrido a pie en la explanada del templo.",
       "Head south from Castro and take the local turnoff for Nercón. Leave the main road and finish on foot at the church forecourt.",
-      "从卡斯特罗往南走，转入内尔孔村的地方道路，最后步行至教堂前的空地。"
+      "从卡斯特罗往南，转入内尔孔村的地方道路。离开主路后，步行至教堂前的空地。"
     ]
   ],
   [
@@ -316,7 +316,7 @@ export const nearbyPlaces = [
     [
       "Cruza desde Huicha a Chulchuy en el transbordador de Lemuy. Sigue el desvío a Ichuac y recorre a pie el entorno del templo.",
       "Take the Lemuy ferry from Huicha to Chulchuy. Follow the turnoff for Ichuac and walk around the church grounds.",
-      "在 Huicha 搭渡船到莱穆伊岛 Chulchuy，沿支路到伊丘阿克，再步行看教堂周围。"
+      "在 Huicha 搭渡船到莱穆伊岛 Chulchuy。沿支路到伊丘阿克，再步行看教堂周围。"
     ]
   ],
   [
@@ -396,7 +396,7 @@ export const nearbyPlaces = [
     [
       "Entra a pie desde la plaza o la feria artesanal. Sigue el paseo peatonal paralelo al canal y da la vuelta antes del acceso operativo de las embarcaciones.",
       "Walk in from the square or artisan market. Follow the pedestrian path beside the channel and turn back before the working boat access.",
-      "从广场或手工艺市场步行进入，沿海峡旁的人行道走，在船只作业入口之前折返。"
+      "从广场或手工艺市场步行进入。沿海峡旁的人行道走，在船只作业入口之前折返。"
     ]
   ],
   [
