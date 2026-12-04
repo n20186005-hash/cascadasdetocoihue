@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { subpageLangs } from '../../../i18n/ui';
 
-import { nearbyPlaces as places } from '../../../data/nearby';
+import { nearbyPlaces as places, nearbyRoutes } from '../../../data/nearby';
 
 export function getStaticPaths() {
   return subpageLangs.flatMap((lang) => [
@@ -12,8 +12,6 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as 'es' | 'en' | 'zh';
-const routeOrder = ['iglesia-de-tenaun', 'iglesia-de-san-juan', 'iglesia-de-colo', 'isla-aucar', 'iglesia-de-dalcahue', 'humedal-curaco-de-velez', 'iglesia-de-achao', 'iglesia-de-quinchao'];
-const orderedPlaces = [...places].sort((a, b) => routeOrder.indexOf(a[0]) - routeOrder.indexOf(b[0]));
 const language = { es: 0, en: 1, zh: 2 }[lang];
 const place = places.find(([slug]) => slug === Astro.params.slug);
 const words = {
@@ -50,9 +48,29 @@ const specialAccess = {
   },
 };
 const access = place && specialAccess[place[0] as keyof typeof specialAccess];
-const location = place && (places.indexOf(place) < 3
+const church = place?.[0].startsWith('iglesia-');
+const routeGroup = place && nearbyRoutes.find((group) => (group[3] as readonly string[]).includes(place[0]));
+const displayGroups = routeGroup ? [routeGroup] : nearbyRoutes;
+const location = place && (['iglesia-de-tenaun', 'iglesia-de-san-juan', 'iglesia-de-dalcahue'].includes(place[0])
   ? [...new Set([place[1], 'Dalcahue'])].join(', ')
   : place[1]);
+const officialSources: Record<string, [string, string]> = {
+  'feria-artesanal-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
+  'costanera-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
+  'isla-mechuque': ['Municipalidad de Quemchi', 'https://www.muniquemchi.cl/turismo/'],
+  'palafitos-gamboa': ['Chile Travel', 'https://chile.travel/destinos/chiloe/'],
+  'mam-chiloe': ['Museo de Arte Moderno Chiloé', 'https://www.mamchiloe.cl/mam/'],
+  'parque-nacional-chiloe': ['CONAF', 'https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/'],
+  'islotes-de-punihuil': ['CONAF', 'https://www.conaf.cl/parque_nacionales/monumento-natural-islotes-de-punihuil/'],
+  'castillo-de-agui': ['Municipalidad de Ancud', 'https://www.ancud.cl/fuerte-ahui/'],
+  'museo-regional-ancud': ['Museo Regional de Ancud', 'https://www.museodeancud.gob.cl/espacios/museo-regional-de-ancud-libertad-370'],
+};
+const official = place && officialSources[place[0]];
+const practical = {
+  es: ['¿Cómo organizo la llegada?', '¿Dónde puedo ver las reseñas de visitantes?', 'Abre la ficha del lugar en Google Maps para consultar las reseñas y la puntuación actuales.', '¿Qué conviene mirar primero?'],
+  en: ['How should I plan my arrival?', 'Where can I read visitor reviews?', 'Open this place’s Google Maps listing for the current rating and visitor reviews.', 'What should I look for first?'],
+  zh: ['如何安排抵达路线？', '在哪里看游客评价？', '可打开此景点的 Google 地图条目查看当前评分和游客评价。', '到达后先看什么？'],
+}[lang];
 const route = place ? `cerca/${place[0]}` : 'cerca';
 ---
 
@@ -76,8 +94,8 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
             </figcaption>
           </figure>
           <section class="rounded-2xl p-6 border" style="background: var(--card-bg); border-color: var(--border-color);">
-            <h2 class="font-display text-2xl font-semibold">{words[5]}</h2>
-            <p>{access?.text[language] ?? words[10]}</p>
+            <h2 class="font-display text-2xl font-semibold">{access || church ? words[5] : words[4]}</h2>
+            {(access || church) && <p>{access?.text[language] ?? words[10]}</p>}
             <dl class="mt-3"><dt class="font-semibold">{words[4]}</dt><dd>{location}, Chiloé, Los Lagos, Chile</dd></dl>
           </section>
           <section>
@@ -90,25 +108,34 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{words[6]}</h2>
-            <details><summary>{access?.question[language] ?? words[9]}</summary><p>{access?.text[language] ?? words[10]}</p></details>
-            <details><summary>{words[11]}</summary><p>{place[8][language]}</p></details>
-            {!access && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
+            {(access || church) && <details><summary>{access?.question[language] ?? words[9]}</summary><p>{access?.text[language] ?? words[10]}</p></details>}
+            <details><summary>{practical[3]}</summary><p>{place[8][language]}</p></details>
+            <details><summary>{practical[0]}</summary><p>{place[9][language]}</p></details>
+            <details><summary>{practical[1]}</summary><p><a href={map} class="underline">{practical[2]}</a></p></details>
+            {church && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
           </section>
-          {access ? <p class="text-sm"><a class="underline" href={access.source}>{access.sourceName}</a></p> : <p class="flex flex-wrap gap-4 text-sm">
+          {access ? <p class="text-sm"><a class="underline" href={access.source}>{access.sourceName}</a></p> : church ? <p class="flex flex-wrap gap-4 text-sm">
             <a class="underline" href="https://www.sfgp.gob.cl/servicios/quieres-visitar-las-iglesias-de-chiloe">Subdirección de Fomento y Gestión Patrimonial</a>
             <a class="underline" href="https://whc.unesco.org/en/list/971/">UNESCO</a>
-          </p>}
+          </p> : official && <p class="text-sm"><a class="underline" href={official[1]}>{official[0]}</a></p>}
         </>
       )}
       <section>
         {place && <h2 class="font-display text-2xl font-semibold mb-3">{words[14]}</h2>}
-        <div class="grid sm:grid-cols-2 gap-4">
-          {orderedPlaces.filter((item) => item !== place).map((item) => (
-            <a class="rounded-2xl p-5 border font-semibold" style="background: var(--card-bg); border-color: var(--border-color);" href={`/${lang}/cerca/${item[0]}/`}>
-              {item[2 + language]}
-            </a>
-          ))}
-        </div>
+        {displayGroups.map((group) => (
+          <div class="mb-8">
+            {!place && <h2 class="font-display text-2xl font-semibold mb-3">{group[language]}</h2>}
+            <div class="grid sm:grid-cols-2 gap-4">
+              {places.filter((item) => item !== place && (group[3] as readonly string[]).includes(item[0]))
+                .sort((a, b) => (group[3] as readonly string[]).indexOf(a[0]) - (group[3] as readonly string[]).indexOf(b[0]))
+                .map((item) => (
+                  <a class="rounded-2xl p-5 border font-semibold" style="background: var(--card-bg); border-color: var(--border-color);" href={`/${lang}/cerca/${item[0]}/`}>
+                    {item[2 + language]}
+                  </a>
+                ))}
+            </div>
+          </div>
+        ))}
       </section>
     </div>
   </article>
