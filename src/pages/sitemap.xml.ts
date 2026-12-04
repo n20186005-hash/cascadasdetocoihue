@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { nearbyPlaces } from '../data/nearby';
 import { languagesList, subpageLangs } from '../i18n/ui';
 import { SITE_URL } from '../config/attraction';
 
@@ -6,7 +7,7 @@ import { SITE_URL } from '../config/attraction';
 // es/en/zh (Mapudungun arn is not covered), so their hreflang must not point
 // at a non-existent /arn/<slug>/ version.
 const homeRoutes = [''];
-const subRoutes = ['como-llegar', 'horarios-precios', 'fotos', 'mejor-epoca'];
+const subRoutes = ['como-llegar', 'horarios-precios', 'fotos', 'mejor-epoca', 'cerca', ...nearbyPlaces.map(([slug]) => `cerca/${slug}`)];
 
 const path = (lang: string, route: string) => `${SITE_URL}/${lang}/${route ? route + '/' : ''}`;
 

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TocoihueVisitFacts from '../../components/TocoihueVisitFacts.astro';
 import { attraction, SITE_URL } from '../../config/attraction';
 import { buildAlternates, getI18n, subpageLangs } from '../../i18n/ui';
 import { galleryImages } from '../../data/media';
@@ -60,6 +61,7 @@ const heights = ['h-72', 'h-96', 'h-80', 'h-[22rem]', 'h-64', 'h-[21rem]'];
 
       <h1 class="font-display text-3xl sm:text-5xl font-semibold mb-4" style="color: var(--text-primary);">{c.h1}</h1>
       <p class="text-lg leading-relaxed mb-10" style="color: var(--text-secondary);">{c.lead}</p>
+      <TocoihueVisitFacts />
 
       <div class="columns-1 sm:columns-2 lg:columns-3 gap-4">
         {galleryImages.map((image, index) => (

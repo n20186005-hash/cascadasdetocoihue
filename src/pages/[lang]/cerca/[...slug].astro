@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE_URL } from '../../../config/attraction';
+import { nearbyBackground, nearbyCoordinates, nearbyManagement } from '../../../data/nearby-editorial';
+import { lodgingByRoute, profileByPlace, visitHighlights, visitOverrides, visitProfiles } from '../../../data/nearby-visit';
+import { subpageLangs } from '../../../i18n/ui';
+
+import { nearbyPlaces as places, nearbyRoutes } from '../../../data/nearby';
+
+export function getStaticPaths() {
+  return subpageLangs.flatMap((lang) => [
+    { params: { lang, slug: undefined } },
+    ...places.map(([slug]) => ({ params: { lang, slug } })),
+  ]);
+}
+
+const lang = Astro.params.lang as 'es' | 'en' | 'zh';
+const language = { es: 0, en: 1, zh: 2 }[lang];
+const place = places.find(([slug]) => slug === Astro.params.slug);
+const words = {
+  es: ['Lugares para visitar cerca de Tocoihue', 'Inicio', 'Qué ver', 'Cómo llegar', 'Ubicación', 'Gestión y acceso', 'Preguntas frecuentes', 'Ver en Google Maps', 'Cascadas y pueblos de la costa oriental de Chiloé', '¿Cómo se visita el interior?', 'Coordina la entrada con el comité de capilla local.', '¿Qué puedo ver desde fuera?', '¿Forma parte del Patrimonio Mundial?', 'Sí. Es una de las 16 iglesias de madera inscritas por la UNESCO.', 'Otros lugares cercanos'],
+  en: ['Places to visit near Tocoihue', 'Home', 'What to see', 'Getting there', 'Location', 'Management and access', 'Frequently asked questions', 'Open in Google Maps', 'Waterfalls and villages along the eastern coast of Chiloé', 'How can I see inside?', 'Arrange entry with the local chapel committee.', 'What can I see from outside?', 'Is it part of a World Heritage Site?', 'Yes. It is one of the 16 wooden churches listed by UNESCO.', 'Other places nearby'],
+  zh: ['托科伊韦瀑布周边景点', '首页', '看点', '交通与游览路线', '位置', '管理与参观', '常见问题', '在 Google 地图中查看', '奇洛埃岛东岸的瀑布和村镇', '如何入内参观？', '请与当地礼拜堂委员会协调入内参观。', '在户外可以看什么？', '这里属于世界遗产吗？', '是。这里是联合国教科文组织列入名录的 16 座木教堂之一。', '其他周边景点'],
+}[lang];
+
+const title = place ? place[2 + language] as string : words[0];
+const description = place ? place[8][language] : words[8];
+const mapEntrances: Record<string, string> = {
+  'isla-aucar': 'Pasarela Isla Aucar, Quemchi',
+  'palafitos-gamboa': 'Mirador Palafitos de Gamboa, Castro',
+  'islotes-de-punihuil': 'Embarque Caleta Puñihuil, Ancud',
+  'humedal-curaco-de-velez': 'Costanera Humedal Bahía Curaco de Vélez',
+};
+const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((mapEntrances[place[0]] ?? place[2] + ', ' + place[1]) + ', Chiloé, Chile')}`;
+const localPhotos = new Set(['iglesia-de-colo', 'iglesia-de-dalcahue', 'iglesia-de-san-juan', 'iglesia-de-tenaun']);
+const image = place && (localPhotos.has(place[0]) ? `/images/nearby/${place[0]}.jpg` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`);
+const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place[5])}`;
+const church = place?.[0].startsWith('iglesia-');
+const routeGroup = place && nearbyRoutes.find((group) => (group[3] as readonly string[]).includes(place[0]));
+const displayGroups = routeGroup ? [routeGroup] : nearbyRoutes;
+const location = place && (['iglesia-de-tenaun', 'iglesia-de-san-juan', 'iglesia-de-dalcahue'].includes(place[0])
+  ? [...new Set([place[1], 'Dalcahue'])].join(', ')
+  : place[1]);
+const heritageSource = ['Subdirección de Fomento y Gestión Patrimonial', 'https://www.sfgp.gob.cl/servicios/quieres-visitar-las-iglesias-de-chiloe'];
+const tourismReport = 'https://www.camara.cl/verDoc.aspx?prmID=264365&prmTIPO=DOCUMENTOCOMUNICACIONCUENTACOMISION&prmTipoOrigen=4';
+const officialSources: Record<string, [string, string]> = {
+  'isla-aucar': ['Subsecretaría de Turismo', tourismReport],
+  'fuerte-san-antonio-ancud': ['Subsecretaría de Turismo', tourismReport],
+  'humedal-curaco-de-velez': ['Decreto 22 · Biblioteca del Congreso Nacional de Chile', 'https://www.bcn.cl/leychile/navegar?idNorma=1179143'],
+  'costanera-chonchi': ['Municipalidad de Chonchi', 'https://municipalidadchonchi.cl/web/la-costanera-de-chonchi-renace-una-inversion-de-268-millones-para-una-ciudad-mas-moderna-y-unificada/'],
+  'playa-mar-brava-ancud': ['Municipalidad de Ancud', 'https://www.ancud.cl/mar-brava/'],
+  'feria-artesanal-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
+  'costanera-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
+  'isla-mechuque': ['Municipalidad de Quemchi', 'https://www.muniquemchi.cl/turismo/'],
+  'palafitos-gamboa': ['Chile Travel', 'https://chile.travel/destinos/chiloe/'],
+  'mam-chiloe': ['Museo de Arte Moderno Chiloé', 'https://www.mamchiloe.cl/mam/'],
+  'parque-nacional-chiloe': ['CONAF', 'https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/'],
+  'islotes-de-punihuil': ['CONAF', 'https://www.conaf.cl/parque_nacionales/monumento-natural-islotes-de-punihuil/'],
+  'castillo-de-agui': ['Municipalidad de Ancud', 'https://www.ancud.cl/fuerte-ahui/'],
+  'museo-regional-ancud': ['Museo Regional de Ancud', 'https://www.museodeancud.gob.cl/espacios/museo-regional-de-ancud-libertad-370'],
+};
+const official = place && (church ? heritageSource : officialSources[place[0]]);
+const coords = place && nearbyCoordinates[place[0]];
+const background = place && nearbyBackground[place[0]][language];
+const churchManagement = [
+  'La Fundación Iglesias Patrimoniales de Chiloé coordina la gestión del sitio de Patrimonio Mundial. El comité de capilla local organiza el acceso al interior del templo.',
+  'The Fundación Iglesias Patrimoniales de Chiloé coordinates the World Heritage site. The local chapel committee arranges access to the interior.',
+  '奇洛埃遗产教堂基金会协调世界遗产地的管理，教堂内部参观由当地礼拜堂委员会安排。',
+];
+const management = place && (church ? churchManagement[language] : nearbyManagement[place[0]][language]);
+const visiting = place && place[9][language].match(lang === 'zh' ? /[^。！？]+[。！？]?/g : /[^.!?]+[.!?]?/g)?.map((step) => step.trim()).filter(Boolean);
+const sectionLabels = {
+  es: ['Sobre este lugar', 'Historia y entorno', 'Arquitectura y fotografía', 'Paisaje y fotografía', 'Recorrido recomendado', '¿Quién gestiona el lugar y cómo se visita?', 'Ubicación y acceso', 'Coordenadas del sitio', 'Fuente de la información'],
+  en: ['About this place', 'History and setting', 'Architecture and photography', 'Landscape and photography', 'Suggested route', 'Who looks after the site and how do I visit?', 'Location and access', 'Site coordinates', 'Information source'],
+  zh: ['关于这处景点', '历史与环境', '建筑看点与拍摄机位', '景观观察与拍摄机位', '推荐游览路线', '由谁管理，怎样参观？', '位置与通行', '景点坐标', '资料来源'],
+}[lang];
+const labels = {
+  es: {
+    explore: 'Explora el lugar', tips: 'Consejos para la visita', highlights: 'Lo más destacado', basics: 'Datos básicos',
+    name: 'Nombre del lugar', type: 'Tipo de visita', transport: 'Cómo llegar', hours: 'Horarios de visita', prices: 'Entradas y tarifas',
+    history: 'Historia, arquitectura y paisaje', cautions: 'Antes de entrar o salir a caminar', photography: 'Dónde hacer fotos',
+    stay: 'Dónde alojarse', reviews: 'Opiniones de visitantes', mapsReview: 'Ver puntuación y reseñas en Google Maps',
+    ratingDate: 'Google Maps según Viajando Chile · consulta del 1 de diciembre de 2026', ratingCount: 'reseñas',
+    priceQuestion: '¿Qué debo pagar para la visita?', timeQuestion: '¿Cuándo puedo ir?', routeQuestion: '¿Qué destino pongo en el navegador?',
+    admissionSource: 'Horarios y tarifas del recinto', viewPlace: 'Abrir indicaciones para este lugar', photoQuestion: '¿Desde dónde hago las fotos?', stayQuestion: '¿Dónde me conviene dormir si sigo la ruta?',
+    backgroundSource: 'Ficha patrimonial de la UNESCO', photoCredit: 'Foto del lugar',
+  },
+  en: {
+    explore: 'Explore the place', tips: 'Visit tips', highlights: 'Highlights', basics: 'Essential information',
+    name: 'Place name', type: 'Type of visit', transport: 'Getting there', hours: 'Opening hours', prices: 'Admission and prices',
+    history: 'History, architecture and landscape', cautions: 'Before entering or setting off', photography: 'Where to take photos',
+    stay: 'Where to stay', reviews: 'Visitor reviews', mapsReview: 'See ratings and reviews on Google Maps',
+    ratingDate: 'Google Maps via Viajando Chile · accessed 1 December 2026', ratingCount: 'reviews',
+    priceQuestion: 'What do I need to pay for the visit?', timeQuestion: 'When can I visit?', routeQuestion: 'Which destination should I use for directions?',
+    admissionSource: 'Published opening hours and prices', viewPlace: 'Get directions to this place', photoQuestion: 'Where can I take photos?', stayQuestion: 'Where should I stay if I continue this route?',
+    backgroundSource: 'UNESCO World Heritage entry', photoCredit: 'Photograph of the place',
+  },
+  zh: {
+    explore: '探索景点', tips: '游览建议', highlights: '景区特色', basics: '基础信息',
+    name: '景点名称', type: '景点类型', transport: '交通方式', hours: '开放时间', prices: '门票价格',
+    history: '发现魅力', cautions: '游览须知', photography: '拍照机位',
+    stay: '住宿建议', reviews: '游客评价', mapsReview: '在 Google 地图查看评分与评价',
+    ratingDate: 'Google 地图，经 Viajando Chile 转引 · 2026 年 12 月 1 日查询', ratingCount: '条评价',
+    priceQuestion: '参观需要付哪些费用？', timeQuestion: '什么时候可以去？', routeQuestion: '导航应该选哪个目的地？',
+    admissionSource: '查看公布的时间与票价', viewPlace: '打开此景点的导航', photoQuestion: '哪里适合拍照？', stayQuestion: '继续沿这条路线游览，住哪里方便？',
+    backgroundSource: '联合国教科文组织世界遗产资料', photoCredit: '景点实景',
+  },
+}[lang];
+const profile = place && visitProfiles[church ? 'church' : profileByPlace[place[0]]];
+const override = place && visitOverrides[place[0]];
+const hours = (override?.hours ?? profile?.hours)?.[language];
+const fee = (override?.fee ?? profile?.fee)?.[language];
+const stay = routeGroup && lodgingByRoute[nearbyRoutes.indexOf(routeGroup)][language];
+const ratingSnapshot: Record<string, readonly [number, number]> = {
+  'iglesia-san-francisco-castro': [4.6, 6995],
+  'palafitos-gamboa': [4.6, 4665],
+  'iglesia-de-nercon': [4.8, 1345],
+  'mam-chiloe': [4.7, 418],
+};
+const rating = place && ratingSnapshot[place[0]];
+const ratingSource = 'https://viajandochile.com/noticias/que-hacer-en-castro-chiloe-palafitos-iglesia-como-llegar';
+const ratingLocale = { es: 'es-CL', en: 'en-US', zh: 'zh-CN' }[lang];
+const ratingText = rating && `${rating[0].toLocaleString(ratingLocale, { minimumFractionDigits: 1 })} (${rating[1].toLocaleString(ratingLocale)} ${labels.ratingCount})`;
+const route = place ? `cerca/${place[0]}` : 'cerca';
+---
+
+<BaseLayout title={title} description={description} path={route} langs={subpageLangs} image={image?.startsWith('/') ? `${SITE_URL}${image}` : image} imageAlt={title} waterfallGeo={false}>
+  <article class="section-padding" style="background: var(--bg-primary); color: var(--text-primary);">
+    <div class="max-w-4xl mx-auto px-4 space-y-8">
+      <nav class="text-sm">
+        <a href={`/${lang}/`}>{words[1]}</a>
+        {place && <span> / <a href={`/${lang}/cerca/`}>{words[0]}</a></span>}
+      </nav>
+      <header class="space-y-4">
+        <h1 class="font-display text-3xl sm:text-5xl font-semibold">{title}</h1>
+        <p class="text-lg leading-relaxed">{place ? `${profile?.kind[language]} · ${location}, Chiloé` : description}</p>
+        {place && (
+          <>
+            <p class="text-sm leading-relaxed">{hours}</p>
+            <div class="flex flex-wrap gap-4">
+              {ratingText && <a href={ratingSource} class="underline" title={labels.ratingDate}>{ratingText}</a>}
+              <a href={map} class="underline" style="color: var(--accent);">{words[7]} · {title}</a>
+            </div>
+            <figure>
+              <img src={image} alt={`${labels.photoCredit} · ${title}`} decoding="async" class="w-full max-h-[34rem] object-contain rounded-2xl" />
+              <figcaption class="text-sm mt-2">
+                <a href={imageSource}>{place[6]} · Wikimedia Commons</a> ·
+                <a href={`https://creativecommons.org/licenses/${place[7]}/`}>CC {place[7].replace('/', ' ').toUpperCase()}</a>
+              </figcaption>
+            </figure>
+          </>
+        )}
+      </header>
+      {place && profile && (
+        <>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.explore}</h2>
+            <p>{description}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.tips}</h2>
+            <p>{profile.tip[language]}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.highlights}</h2>
+            <p>{visitHighlights[place[0]][language]}</p>
+            {church && <a href="https://whc.unesco.org/en/list/971/" class="underline">{labels.backgroundSource}</a>}
+          </section>
+          <section aria-labelledby="about-place" class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 id="about-place" class="font-display text-2xl font-semibold">{sectionLabels[0]}</h2>
+            <p>{management}</p>
+            {official && <a class="text-sm underline" href={official[1]}>{sectionLabels[8]} · {official[0]}</a>}
+          </section>
+          <section class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 class="font-display text-2xl font-semibold">{labels.basics}</h2>
+            <dl class="grid sm:grid-cols-2 gap-4">
+              <div><dt class="font-semibold">{labels.name}</dt><dd>{title}</dd></div>
+              <div><dt class="font-semibold">{labels.type}</dt><dd>{profile.kind[language]}</dd></div>
+              <div><dt class="font-semibold">{words[4]}</dt><dd>{location}, Chiloé, Los Lagos, Chile</dd></div>
+              {coords && <div><dt class="font-semibold">{sectionLabels[7]}</dt><dd>{coords.join(', ')} · <a class="underline" href="https://whc.unesco.org/en/list/971/maps/">UNESCO</a></dd></div>}
+            </dl>
+          </section>
+          <section id="hours" class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.hours}</h2>
+            <p>{hours}</p>
+          </section>
+          <section id="admission" class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.prices}</h2>
+            <p>{fee}</p>
+            {override?.source && <a href={override.source} class="text-sm underline">{labels.admissionSource}</a>}
+          </section>
+          <section id="transport" class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.transport}</h2>
+            <p>{visiting?.[0]}</p>
+            <a href={map} class="underline" style="color: var(--accent);">{labels.viewPlace}</a>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.history}</h2>
+            <p>{background}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{sectionLabels[4]}</h2>
+            <ol class="list-decimal space-y-2 pl-6">{visiting?.map((step) => <li>{step}</li>)}</ol>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.cautions}</h2>
+            <p>{profile.answer[language]}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.photography}</h2>
+            <p>{profile.photo[language]}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.stay}</h2>
+            <p>{stay}</p>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{labels.reviews}</h2>
+            {ratingText && <p><strong>{ratingText}</strong> · <a href={ratingSource} class="underline">{labels.ratingDate}</a></p>}
+            <a href={map} class="underline" style="color: var(--accent);">{labels.mapsReview}</a>
+          </section>
+          <section class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 class="font-display text-2xl font-semibold">{sectionLabels[6]}</h2>
+            <p>{location}, Chiloé, Los Lagos, Chile</p>
+            <a href={map} class="underline" style="color: var(--accent);">{words[7]} · {title}</a>
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{words[6]}</h2>
+            <details><summary>{labels.timeQuestion}</summary><p>{hours}</p></details>
+            <details><summary>{labels.priceQuestion}</summary><p>{fee}</p></details>
+            <details><summary>{labels.routeQuestion}</summary><p><a href={map} class="underline">{title} · {labels.viewPlace}</a></p></details>
+            <details><summary>{profile.faq[language]}</summary><p>{profile.answer[language]}</p></details>
+            <details><summary>{sectionLabels[5]}</summary><p>{management}</p></details>
+            <details><summary>{labels.photoQuestion}</summary><p>{profile.photo[language]}</p></details>
+            <details><summary>{labels.stayQuestion}</summary><p>{stay}</p></details>
+            {church && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
+          </section>
+        </>
+      )}
+      <section>
+        {place && <h2 class="font-display text-2xl font-semibold mb-3">{words[14]}</h2>}
+        {displayGroups.map((group, index) => (
+          <div id={place ? undefined : `ruta-${index + 1}`} class="mb-8 scroll-mt-24">
+            {!place && <h2 class="font-display text-2xl font-semibold mb-3">{group[language]}</h2>}
+            <div class="grid sm:grid-cols-2 gap-4">
+              {places.filter((item) => item !== place && (group[3] as readonly string[]).includes(item[0]))
+                .sort((a, b) => (group[3] as readonly string[]).indexOf(a[0]) - (group[3] as readonly string[]).indexOf(b[0]))
+                .map((item) => (
+                  <a class="rounded-2xl p-5 border font-semibold" style="background: var(--card-bg); border-color: var(--border-color);" href={`/${lang}/cerca/${item[0]}/`}>
+                    {item[2 + language]}
+                  </a>
+                ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TocoihueVisitFacts from '../../components/TocoihueVisitFacts.astro';
 import { SITE_URL } from '../../config/attraction';
 import { buildAlternates, subpageLangs } from '../../i18n/ui';
 import { mejorEpoca, comoLlegar, horariosPrecios, fotos } from '../../data/subpages';
@@ -36,6 +37,8 @@ const sisters = [
   { slug: 'fotos', h1: fotos[lang].h1 },
 ];
 
+---
+
 <BaseLayout title={c.title} description={c.description} path={slug} langs={subpageLangs}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
@@ -52,6 +55,7 @@ const sisters = [
 
       <h1 class="font-display text-3xl sm:text-5xl font-semibold mb-4" style="color: var(--text-primary);">{c.h1}</h1>
       <p class="text-lg leading-relaxed mb-10" style="color: var(--text-secondary);">{c.lead}</p>
+      <TocoihueVisitFacts />
 
       <section>
         <h2 class="font-display text-2xl font-semibold mb-6" style="color: var(--text-primary);">Por estación</h2>
