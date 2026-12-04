@@ -15,6 +15,7 @@ interface Props {
   imageAlt?: string;
   /** Set to true on pages that should not be indexed (e.g. redirect helpers). */
   noindex?: boolean;
+  waterfallGeo?: boolean;
   /** Set to false on Spanish-only pages that have no other-language versions. */
   i18n?: boolean;
   /** Languages that have a version of this page, for hreflang. Defaults to all. */
@@ -28,6 +29,7 @@ const {
   image = attraction.heroImage,
   imageAlt = `${attraction.fullName} in ${attraction.city}`,
   noindex = false,
+  waterfallGeo = true,
   i18n = true,
   langs = languagesList as unknown as string[],
 } = Astro.props;
@@ -60,10 +62,12 @@ const ga4Id = 'G-HXM22WWPKP';
     )}
 
     <!-- Geographic signals for the physical entity (NAP / geo binding) -->
+    {waterfallGeo && <>
     <meta name="geo.region" content={`${attraction.countryCode}-${attraction.stateProvince}`} />
     <meta name="geo.placename" content={`${attraction.city}, ${attraction.stateProvince}, ${attraction.country}`} />
     <meta name="geo.position" content={`${attraction.latitude};${attraction.longitude}`} />
     <meta name="ICBM" content={`${attraction.latitude}, ${attraction.longitude}`} />
+    </>}
 
     <!-- Open Graph -->
     <meta property="og:site_name" content={siteName} />
