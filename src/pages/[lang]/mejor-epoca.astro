@@ -37,6 +37,8 @@ const sisters = [
   { slug: 'fotos', h1: fotos[lang].h1 },
 ];
 
+---
+
 <BaseLayout title={c.title} description={c.description} path={slug} langs={subpageLangs}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
