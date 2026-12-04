@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE_URL } from '../../../config/attraction';
+import { nearbyBackground, nearbyCoordinates, nearbyManagement } from '../../../data/nearby-editorial';
 import { subpageLangs } from '../../../i18n/ui';
 
 import { nearbyPlaces as places, nearbyRoutes } from '../../../data/nearby';
@@ -22,39 +24,30 @@ const words = {
 
 const title = place ? place[2 + language] as string : words[0];
 const description = place ? place[8][language] : words[8];
-const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place[2] + ', ' + place[1] + ', Chiloé, Chile')}`;
-const image = place && `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`;
-const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place[5])}`;
-const specialAccess = {
-  'isla-aucar': {
-    text: [
-      'La visita turística al islote fue suspendida en 2023. Consulta los avisos de la Municipalidad de Quemchi y haz la visita desde la orilla mientras el cruce permanezca restringido.',
-      'Tourist access to the island was suspended in 2023. Check notices from the Municipality of Quemchi and view the island from shore while crossing remains restricted.',
-      '岛上旅游参观于 2023 年暂停。请查阅 Quemchi 市政府公告，栈桥通行受限期间在岸边观景。',
-    ],
-    question: ['¿Se puede cruzar al islote?', 'Can I cross to the island?', '可以走栈桥上岛吗？'],
-    source: 'https://www.muniquemchi.cl/turismo/',
-    sourceName: 'Municipalidad de Quemchi',
-  },
-  'humedal-curaco-de-velez': {
-    text: [
-      'El decreto de creación asigna la administración del santuario a Fundación Conservación Marina. Para observar la bahía, quédate en la costanera y respeta la señalización.',
-      'The decree establishing the sanctuary assigns its management to Fundación Conservación Marina. View the bay from the promenade and follow posted signs.',
-      '自然保护区设立法令指定 Fundación Conservación Marina 管理湿地。建议从滨水步道观景，并遵守现场标示。',
-    ],
-    question: ['¿Quién administra el santuario?', 'Who manages the sanctuary?', '谁负责管理湿地保护区？'],
-    source: 'https://www.bcn.cl/leychile/navegar?idNorma=1179143',
-    sourceName: 'Decreto 22 · Biblioteca del Congreso Nacional de Chile',
-  },
+const mapEntrances: Record<string, string> = {
+  'isla-aucar': 'Pasarela Isla Aucar, Quemchi',
+  'palafitos-gamboa': 'Mirador Palafitos de Gamboa, Castro',
+  'islotes-de-punihuil': 'Embarque Caleta Puñihuil, Ancud',
+  'humedal-curaco-de-velez': 'Costanera Humedal Bahía Curaco de Vélez',
 };
-const access = place && specialAccess[place[0] as keyof typeof specialAccess];
+const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((mapEntrances[place[0]] ?? place[2] + ', ' + place[1]) + ', Chiloé, Chile')}`;
+const localPhotos = new Set(['iglesia-de-colo', 'iglesia-de-dalcahue', 'iglesia-de-san-juan', 'iglesia-de-tenaun']);
+const image = place && (localPhotos.has(place[0]) ? `/images/nearby/${place[0]}.jpg` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`);
+const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place[5])}`;
 const church = place?.[0].startsWith('iglesia-');
 const routeGroup = place && nearbyRoutes.find((group) => (group[3] as readonly string[]).includes(place[0]));
 const displayGroups = routeGroup ? [routeGroup] : nearbyRoutes;
 const location = place && (['iglesia-de-tenaun', 'iglesia-de-san-juan', 'iglesia-de-dalcahue'].includes(place[0])
   ? [...new Set([place[1], 'Dalcahue'])].join(', ')
   : place[1]);
+const heritageSource = ['Subdirección de Fomento y Gestión Patrimonial', 'https://www.sfgp.gob.cl/servicios/quieres-visitar-las-iglesias-de-chiloe'];
+const tourismReport = 'https://www.camara.cl/verDoc.aspx?prmID=264365&prmTIPO=DOCUMENTOCOMUNICACIONCUENTACOMISION&prmTipoOrigen=4';
 const officialSources: Record<string, [string, string]> = {
+  'isla-aucar': ['Subsecretaría de Turismo', tourismReport],
+  'fuerte-san-antonio-ancud': ['Subsecretaría de Turismo', tourismReport],
+  'humedal-curaco-de-velez': ['Decreto 22 · Biblioteca del Congreso Nacional de Chile', 'https://www.bcn.cl/leychile/navegar?idNorma=1179143'],
+  'costanera-chonchi': ['Municipalidad de Chonchi', 'https://municipalidadchonchi.cl/web/la-costanera-de-chonchi-renace-una-inversion-de-268-millones-para-una-ciudad-mas-moderna-y-unificada/'],
+  'playa-mar-brava-ancud': ['Municipalidad de Ancud', 'https://www.ancud.cl/mar-brava/'],
   'feria-artesanal-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
   'costanera-dalcahue': ['Chile Travel', 'https://chile.travel/atractivos/dalcahue/'],
   'isla-mechuque': ['Municipalidad de Quemchi', 'https://www.muniquemchi.cl/turismo/'],
@@ -65,7 +58,21 @@ const officialSources: Record<string, [string, string]> = {
   'castillo-de-agui': ['Municipalidad de Ancud', 'https://www.ancud.cl/fuerte-ahui/'],
   'museo-regional-ancud': ['Museo Regional de Ancud', 'https://www.museodeancud.gob.cl/espacios/museo-regional-de-ancud-libertad-370'],
 };
-const official = place && officialSources[place[0]];
+const official = place && (church ? heritageSource : officialSources[place[0]]);
+const coords = place && nearbyCoordinates[place[0]];
+const background = place && nearbyBackground[place[0]][language];
+const churchManagement = [
+  'La Fundación Iglesias Patrimoniales de Chiloé coordina la gestión del sitio de Patrimonio Mundial. El comité de capilla local organiza el acceso al interior del templo.',
+  'The Fundación Iglesias Patrimoniales de Chiloé coordinates the World Heritage site. The local chapel committee arranges access to the interior.',
+  '奇洛埃遗产教堂基金会协调世界遗产地的管理，教堂内部参观由当地礼拜堂委员会安排。',
+];
+const management = place && (church ? churchManagement[language] : nearbyManagement[place[0]][language]);
+const visiting = place && place[9][language].match(lang === 'zh' ? /[^。！？]+[。！？]?/g : /[^.!?]+[.!?]?/g)?.map((step) => step.trim()).filter(Boolean);
+const sectionLabels = {
+  es: ['Sobre este lugar', 'Historia y entorno', 'Arquitectura y fotografía', 'Paisaje y fotografía', 'Recorrido recomendado', '¿Quién gestiona el lugar y cómo se visita?', 'Ubicación y acceso', 'Coordenadas del sitio', 'Fuente de la información'],
+  en: ['About this place', 'History and setting', 'Architecture and photography', 'Landscape and photography', 'Suggested route', 'Who looks after the site and how do I visit?', 'Location and access', 'Site coordinates', 'Information source'],
+  zh: ['关于这处景点', '历史与环境', '建筑看点与拍摄机位', '景观观察与拍摄机位', '推荐游览路线', '由谁管理，怎样参观？', '位置与通行', '景点坐标', '资料来源'],
+}[lang];
 const practical = {
   es: ['¿Cómo organizo la llegada?', '¿Dónde puedo ver las reseñas de visitantes?', 'Abre la ficha del lugar en Google Maps para consultar las reseñas y la puntuación actuales.', '¿Qué conviene mirar primero?'],
   en: ['How should I plan my arrival?', 'Where can I read visitor reviews?', 'Open this place’s Google Maps listing for the current rating and visitor reviews.', 'What should I look for first?'],
@@ -74,7 +81,7 @@ const practical = {
 const route = place ? `cerca/${place[0]}` : 'cerca';
 ---
 
-<BaseLayout title={title} description={description} path={route} langs={subpageLangs} image={image} imageAlt={title} waterfallGeo={false}>
+<BaseLayout title={title} description={description} path={route} langs={subpageLangs} image={image?.startsWith('/') ? `${SITE_URL}${image}` : image} imageAlt={title} waterfallGeo={false}>
   <article class="section-padding" style="background: var(--bg-primary); color: var(--text-primary);">
     <div class="max-w-4xl mx-auto px-4 space-y-8">
       <nav class="text-sm">
@@ -82,48 +89,57 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
         {place && <span> / <a href={`/${lang}/cerca/`}>{words[0]}</a></span>}
       </nav>
       <h1 class="font-display text-3xl sm:text-5xl font-semibold">{title}</h1>
-      <p class="text-lg leading-relaxed">{description}</p>
+      <p class="text-lg leading-relaxed">{place ? `${location}, Chiloé, Chile` : description}</p>
       {place && (
         <>
           <p><a href={map} class="underline" style="color: var(--accent);">{words[7]}</a></p>
+          <section aria-labelledby="about-place" class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 id="about-place" class="font-display text-2xl font-semibold">{sectionLabels[0]}</h2>
+            <p>{management}</p>
+            {official && <a class="text-sm underline" href={official[1]}>{sectionLabels[8]} · {official[0]}</a>}
+          </section>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{sectionLabels[1]}</h2>
+            <p>{background}</p>
+            {church && <a class="text-sm underline" href="https://whc.unesco.org/en/list/971/">UNESCO · Iglesias de Chiloé</a>}
+          </section>
+          <section class="space-y-4">
+            <h2 class="font-display text-2xl font-semibold">{church ? sectionLabels[2] : sectionLabels[3]}</h2>
+            <p>{place[8][language]}</p>
           <figure>
-            <img src={image} alt={title} class="w-full max-h-[34rem] object-contain rounded-2xl" />
+            <img src={image} alt={title} loading="lazy" decoding="async" class="w-full max-h-[34rem] object-contain rounded-2xl" />
             <figcaption class="text-sm mt-2">
               <a href={imageSource}>{place[6]} · Wikimedia Commons</a> ·
               <a href={`https://creativecommons.org/licenses/${place[7]}/`}>CC {place[7].replace('/', ' ').toUpperCase()}</a>
             </figcaption>
           </figure>
-          <section class="rounded-2xl p-6 border" style="background: var(--card-bg); border-color: var(--border-color);">
-            <h2 class="font-display text-2xl font-semibold">{access || church ? words[5] : words[4]}</h2>
-            {(access || church) && <p>{access?.text[language] ?? words[10]}</p>}
-            <dl class="mt-3"><dt class="font-semibold">{words[4]}</dt><dd>{location}, Chiloé, Los Lagos, Chile</dd></dl>
           </section>
-          <section>
-            <h2 class="font-display text-2xl font-semibold">{words[2]}</h2>
-            <p>{place[8][language]}</p>
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-semibold">{sectionLabels[4]}</h2>
+            <ol class="list-decimal space-y-2 pl-6">{visiting?.map((step) => <li>{step}</li>)}</ol>
           </section>
-          <section>
-            <h2 class="font-display text-2xl font-semibold">{words[3]}</h2>
-            <p>{place[9][language]}</p>
+          <section class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 class="font-display text-2xl font-semibold">{sectionLabels[6]}</h2>
+            <dl class="space-y-2">
+              <div><dt class="font-semibold">{words[4]}</dt><dd>{location}, Chiloé, Los Lagos, Chile</dd></div>
+              {coords && <div><dt class="font-semibold">{sectionLabels[7]}</dt><dd>{coords.join(', ')} · <a class="underline" href="https://whc.unesco.org/en/list/971/maps/">UNESCO</a></dd></div>}
+            </dl>
+            <a href={map} class="underline" style="color: var(--accent);">{words[7]} · {title}</a>
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{words[6]}</h2>
-            {(access || church) && <details><summary>{access?.question[language] ?? words[9]}</summary><p>{access?.text[language] ?? words[10]}</p></details>}
+            <details><summary>{sectionLabels[5]}</summary><p>{management}</p></details>
             <details><summary>{practical[3]}</summary><p>{place[8][language]}</p></details>
             <details><summary>{practical[0]}</summary><p>{place[9][language]}</p></details>
             <details><summary>{practical[1]}</summary><p><a href={map} class="underline">{practical[2]}</a></p></details>
             {church && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
           </section>
-          {access ? <p class="text-sm"><a class="underline" href={access.source}>{access.sourceName}</a></p> : church ? <p class="flex flex-wrap gap-4 text-sm">
-            <a class="underline" href="https://www.sfgp.gob.cl/servicios/quieres-visitar-las-iglesias-de-chiloe">Subdirección de Fomento y Gestión Patrimonial</a>
-            <a class="underline" href="https://whc.unesco.org/en/list/971/">UNESCO</a>
-          </p> : official && <p class="text-sm"><a class="underline" href={official[1]}>{official[0]}</a></p>}
         </>
       )}
       <section>
         {place && <h2 class="font-display text-2xl font-semibold mb-3">{words[14]}</h2>}
-        {displayGroups.map((group) => (
-          <div class="mb-8">
+        {displayGroups.map((group, index) => (
+          <div id={place ? undefined : `ruta-${index + 1}`} class="mb-8 scroll-mt-24">
             {!place && <h2 class="font-display text-2xl font-semibold mb-3">{group[language]}</h2>}
             <div class="grid sm:grid-cols-2 gap-4">
               {places.filter((item) => item !== place && (group[3] as readonly string[]).includes(item[0]))
