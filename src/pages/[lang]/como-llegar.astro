@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TocoihueVisitFacts from '../../components/TocoihueVisitFacts.astro';
 import { attraction, SITE_URL } from '../../config/attraction';
 import { buildAlternates, subpageLangs } from '../../i18n/ui';
 import { comoLlegar, horariosPrecios, fotos, mejorEpoca } from '../../data/subpages';
@@ -53,6 +54,7 @@ const sisters = [
 
       <h1 class="font-display text-3xl sm:text-5xl font-semibold mb-4" style="color: var(--text-primary);">{c.h1}</h1>
       <p class="text-lg leading-relaxed mb-10" style="color: var(--text-secondary);">{c.lead}</p>
+      <TocoihueVisitFacts />
 
       <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-start">
         <div>
