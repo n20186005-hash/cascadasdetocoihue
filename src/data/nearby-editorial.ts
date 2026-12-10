@@ -141,7 +141,7 @@ export const nearbyBackground: Record<string, Translation> = {
   "playa-mar-brava-ancud": [
     "El nombre alude al oleaje que rompe mar adentro. El valor del paseo está en mirar cómo cambian la espuma, el viento y el ancho de la arena desde la parte alta de la playa.",
     "The name refers to surf breaking far offshore. From the upper beach, watch how the foam, wind and width of the sand change over the course of the walk.",
-    "海滩名称来自在离岸较远处就开始翻涌的浪。沿沙滩高处走，可以观察浪花、风向感受和沙滩宽度的变化。"
+    "海滩名称来自在离岸较远处就开始翻涌的浪。沿沙滩高处走，可以观察浪花、风势和沙滩宽度的变化。"
   ],
   "fuerte-san-antonio-ancud": [
     "El fuerte forma parte de la historia defensiva de Ancud. Enlaza el casco urbano con una posición elevada desde la que es fácil entender el control visual de la bahía.",
@@ -161,7 +161,7 @@ export const nearbyBackground: Record<string, Translation> = {
 };
 
 export const nearbyManagement: Record<string, Translation> = {
-  "casa-museo-francisco-coloane": ["La Municipalidad de Quemchi administra la casa museo.", "The Municipality of Quemchi runs the house museum.", "故居博物馆由克姆奇市政府管理。"],
+  "casa-museo-francisco-coloane": ["La Municipalidad de Quemchi administra la casa museo.", "The Municipality of Quemchi runs the house museum.", "科洛阿内纪念馆由克姆奇市政府管理。"],
   "museo-de-dalcahue": ["La Municipalidad de Dalcahue administra el museo.", "The Municipality of Dalcahue runs the museum.", "博物馆由达尔卡韦市政府管理。"],
   "isla-aucar": [
     "El Obispado de Ancud es propietario y el Conjunto Folclórico Aucar tiene el inmueble en comodato. Consulta los avisos de paso antes de cruzar.",
@@ -216,12 +216,12 @@ export const nearbyManagement: Record<string, Translation> = {
   "isla-mechuque": [
     "Para la visita, el operador de la lancha coordina el desembarco y el regreso. La oficina de turismo de Quemchi orienta sobre el sector insular.",
     "For visits, the boat operator coordinates landing and return. Quemchi’s tourism office provides information about the islands.",
-    "游览的上岸与返程由船只运营方安排。肯奇旅游办公室可提供群岛地区的出行资料。"
+    "游览的上岸与返程由船只运营方安排。克姆奇旅游办公室可提供群岛地区的出行资料。"
   ],
   "palafitos-gamboa": [
     "Las viviendas tienen acceso privado. La visita se realiza desde el mirador y los espacios públicos del barrio de Castro.",
     "The homes have private entrances. Visit from the viewpoint and public spaces in this Castro neighbourhood.",
-    "高脚屋是有独立产权入口的民居。请从卡斯特罗甘博阿的公共观景点和公共空间参观。"
+    "高脚屋是设有私人入口的民居。请从卡斯特罗甘博阿的公共观景点和公共空间参观。"
   ],
   "muelle-de-las-almas": [
     "El acceso al sendero se coordina en la entrada de Punta Pirulil. Consulta allí la apertura y el cobro del día, y sigue las indicaciones del recorrido.",

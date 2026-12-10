@@ -56,7 +56,7 @@ export const nearbyPlaces = [
     [
       "Desde las cascadas, toma el desvío señalizado hacia Tenaún y usa la iglesia como destino final. En el pueblo, recorre primero el entorno de la fachada y sigue hacia el borde costero.",
       "From the falls, follow the signed turnoff for Tenaún and set the church as your final destination. In the village, walk around the façade first, then continue towards the waterfront.",
-      "从瀑布出发，沿路标转向 Tenaún，并把教堂设为导航终点。抵达村里后，先在教堂正面一带步行，再向海边走。"
+      "从瀑布出发，沿路标转向特瑙恩（Tenaún），并把教堂设为导航终点。抵达村里后，先在教堂正面一带步行，再向海边走。"
     ]
   ],
   [
@@ -76,7 +76,7 @@ export const nearbyPlaces = [
     [
       "Desde Dalcahue sigue las indicaciones a San Juan. Usa el nombre de la comuna al navegar para llegar a esta localidad chilota. Empieza frente a la iglesia y continúa a pie por la ribera pública.",
       "From Dalcahue, follow signs for San Juan. Include the municipality in your map search to reach this Chiloé village. Start in front of the church and continue along the public waterfront.",
-      "从 Dalcahue 沿路标前往 San Juan。导航时带上 Dalcahue 地名，定位到奇洛埃岛上的村落。先到教堂正面，再沿公共岸边步行。"
+      "从达尔卡韦沿路标前往圣胡安。导航时带上达尔卡韦（Dalcahue）地名，定位到奇洛埃岛上的村落。先到教堂正面，再沿公共岸边步行。"
     ]
   ],
   [
@@ -96,7 +96,7 @@ export const nearbyPlaces = [
     [
       "Desde Tocoihue vuelve hacia el centro de Dalcahue. Llega a pie desde la costanera, detente en la plaza para ver la fachada y baja de nuevo hacia el canal para seguir el paseo.",
       "From Tocoihue, head back to central Dalcahue. Walk up from the waterfront, stop in the square for the façade, then head back down towards the channel to continue your stroll.",
-      "从 Tocoihue 返回 Dalcahue 镇中心。从滨水区步行上来，在广场停留观赏立面，再下到海峡边继续散步。"
+      "从托科伊韦返回达尔卡韦镇中心。从滨水区步行上来，在广场停留观赏立面，再下到海峡边继续散步。"
     ]
   ],
   [
@@ -116,7 +116,7 @@ export const nearbyPlaces = [
     [
       "Desde Quemchi toma el camino rural señalizado hacia Colo. Navega hasta Iglesia San Antonio de Colo, y desde la explanada recorre a pie el frente y el costado del templo.",
       "From Quemchi, take the signed rural road to Colo. Set Iglesia San Antonio de Colo as your destination and walk from the forecourt along the front and side of the church.",
-      "从 Quemchi 沿指路牌驶入通往 Colo 的乡道。导航选择 Iglesia San Antonio de Colo，抵达后从门前空地步行看正面和侧墙。"
+      "从克姆奇沿指路牌驶入通往科洛的乡道。导航选择 Iglesia San Antonio de Colo，抵达后从门前空地步行看正面和侧墙。"
     ]
   ],
   [
@@ -136,7 +136,7 @@ export const nearbyPlaces = [
     [
       "Desde Quemchi sigue las indicaciones al sector Aucar y dirige la navegación a la entrada de la pasarela. Planifica la observación desde la ribera y respeta las barreras y los avisos del acceso.",
       "From Quemchi, follow signs for Aucar and navigate to the mainland end of the footbridge. Plan to view the island from the shore and follow all barriers and access notices.",
-      "从 Quemchi 沿路标前往 Aucar，导航至木栈桥的陆地入口。行程以岸边观景为主，并遵守入口围栏和现场告示。"
+      "从克姆奇沿路标前往奥卡尔岛（Aucar），导航至木栈桥的陆地入口。行程以岸边观景为主，并遵守入口围栏和现场告示。"
     ]
   ],
   [
@@ -151,12 +151,12 @@ export const nearbyPlaces = [
     [
       "En la costanera de Curaco de Vélez puedes observar la transición entre el pueblo, la bahía somera y las superficies intermareales. Lleva prismáticos y mira hacia las orillas donde retrocede el agua, permaneciendo en el paseo público.",
       "From the Curaco de Vélez waterfront, look across the transition from town to shallow bay and tidal flats. Bring binoculars and scan the exposed shoreline from the public promenade.",
-      "从 Curaco de Vélez 的滨水步道，可以看到小镇、浅湾和潮间带相接。带上望远镜，站在公共步道上观察退潮后露出的岸线。"
+      "从库拉科德韦莱斯的滨水步道，可以看到小镇、浅湾和潮间带相接。带上望远镜，站在公共步道上观察退潮后露出的岸线。"
     ],
     [
-      "Cruza en transbordador desde Dalcahue al sector El Pasaje de la isla Quinchao. Sigue la W-59 hasta Curaco de Vélez y ve a la costanera para observar el humedal. Para seguir hacia Achao vuelve a la W-59.",
-      "Take the ferry from Dalcahue to El Pasaje on Quinchao Island. Follow the W-59 to Curaco de Vélez and head to the waterfront for views of the wetland. Return to the W-59 to continue to Achao.",
-      "从 Dalcahue 搭渡船到奇瑙岛 El Pasaje，沿 W-59 到 Curaco de Vélez，再到滨水步道观赏湿地。继续去 Achao 时回到 W-59。"
+      "Cruza en transbordador desde la rampa El Pasaje de Dalcahue hasta Coyumbe, en la isla Quinchao. Sigue la W-59 hasta Curaco de Vélez y ve a la costanera para observar el humedal. Para seguir hacia Achao vuelve a la W-59.",
+      "Take the ferry from El Pasaje in Dalcahue to Coyumbe on Quinchao Island. Follow the W-59 to Curaco de Vélez and head to the waterfront for views of the wetland. Return to the W-59 to continue to Achao.",
+      "从达尔卡韦的埃尔帕萨赫码头（El Pasaje）搭渡船到奇瑙岛的科云韦（Coyumbe）。沿 W-59 到库拉科德韦莱斯，再到滨水步道观赏湿地。继续去阿乔时回到 W-59。"
     ]
   ],
   [
@@ -176,7 +176,7 @@ export const nearbyPlaces = [
     [
       "Desde Dalcahue toma el transbordador a la isla Quinchao. Sigue la W-59 pasando por Curaco de Vélez hasta Achao. Empieza a pie en la plaza y termina el paseo en el borde costero.",
       "Take the ferry from Dalcahue to Quinchao Island. Follow the W-59 through Curaco de Vélez to Achao. Start your walk in the square and finish at the waterfront.",
-      "从 Dalcahue 搭渡船到奇瑙岛，沿 W-59 经 Curaco de Vélez 抵达 Achao。步行游览从广场开始，可走到滨水区结束。"
+      "从达尔卡韦搭渡船到奇瑙岛，沿 W-59 经库拉科德韦莱斯抵达阿乔。步行游览从广场开始，可走到滨水区结束。"
     ]
   ],
   [
@@ -196,7 +196,7 @@ export const nearbyPlaces = [
     [
       "Continúa desde Achao por el camino hacia Chequián y busca Villa Quinchao. Fija como destino la Iglesia Nuestra Señora de Gracia; la plaza de Achao queda en otra localidad.",
       "From Achao, continue along the road towards Chequián and look for Villa Quinchao. Set Our Lady of Grace Church as your destination; Achao’s square is in a different town.",
-      "从 Achao 沿通往 Chequián 的道路继续前行，在 Villa Quinchao 停留。导航请选 Iglesia Nuestra Señora de Gracia，阿乔广场位于另一个镇。"
+      "从阿乔沿通往切基安（Chequián）的道路继续前行，在奇瑙村（Villa Quinchao）停留。导航请选 Iglesia Nuestra Señora de Gracia，阿乔广场位于另一个镇。"
     ]
   ],
   [
@@ -235,7 +235,7 @@ export const nearbyPlaces = [
     ],
     [
       "Asegura el transporte marítimo a Chelín y el regreso antes de salir. Una vez en la isla, pregunta por el camino desde el desembarcadero hasta la iglesia del Rosario.",
-      "Arrange your boat to Chelín and the return before setting out. On the island, ask for the path from the landing to the church.",
+      "Arrange your boat to Chelín and the return before setting out. On the island, ask for the path from the landing to Our Lady of the Rosary Church.",
       "出发前安排往返切林的船只。上岛后向当地人询问从码头通往玫瑰圣母教堂的步行路线。"
     ]
   ],
@@ -456,7 +456,7 @@ export const nearbyPlaces = [
     [
       "Coordina una lancha a Mechuque en el sector de Quemchi y acuerda el regreso antes de embarcar. Una vez en la isla, recorre a pie los pasos públicos del poblado.",
       "Arrange a boat to Mechuque in the Quemchi area and agree on the return before boarding. Once ashore, explore the village’s public paths on foot.",
-      "在 Quemchi 一带联系前往梅丘克的船只，上船前约好返程。上岛后沿村里的公共通道步行。"
+      "在克姆奇一带联系前往梅丘克的船只，上船前约好返程。上岛后沿村里的公共通道步行。"
     ]
   ],
   [
@@ -571,7 +571,7 @@ export const nearbyPlaces = [
     [
       "Las colonias de pingüinos se observan desde el agua en embarcaciones reguladas. Desde tierra también puedes mirar la bahía y los islotes; lleva prismáticos y evita acercarte a la fauna.",
       "Penguin colonies are viewed from regulated boats offshore. From land you can still look across the bay and islets; bring binoculars and keep a distance from wildlife.",
-      "企鹅群可在受管理的船程中从海上观察。岸上也能眺望海湾和小岛，可带望远镜，并与野生动物保持距离。"
+      "企鹅群可在获准出航的船上观察。岸上也能眺望海湾和小岛，可带望远镜，并与野生动物保持距离。"
     ],
     [
       "Desde Ancud, conduce hasta la caleta Puñihuil. Si quieres salir en barco, consulta en la caleta las condiciones de navegación del día y los avisos de CONAF.",
@@ -665,7 +665,7 @@ export const nearbyRoutes = [
   [
     "Tenaún, San Juan, Colo y Quemchi",
     "Tenaún, San Juan, Colo and Quemchi",
-    "特瑙恩、圣胡安、科洛与肯奇",
+    "特瑙恩、圣胡安、科洛与克姆奇",
     [
       "iglesia-de-tenaun",
       "iglesia-de-san-juan",
