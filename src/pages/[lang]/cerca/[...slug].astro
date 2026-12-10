@@ -32,8 +32,8 @@ const mapEntrances: Record<string, string> = {
   'humedal-curaco-de-velez': 'Costanera Humedal Bahía Curaco de Vélez',
 };
 const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((mapEntrances[place[0]] ?? place[2] + ', ' + place[1]) + ', Chiloé, Chile')}`;
-const localPhotos = new Set(['iglesia-de-colo', 'iglesia-de-dalcahue', 'iglesia-de-san-juan', 'iglesia-de-tenaun']);
-const image = place && (localPhotos.has(place[0]) ? `/images/nearby/${place[0]}.jpg` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`);
+const localPhotos = import.meta.glob('/public/images/nearby/*.jpg', { query: '?url' });
+const image = place && (localPhotos[`/public/images/nearby/${place[0]}.jpg`] ? `/images/nearby/${place[0]}.jpg` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`);
 const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place[5])}`;
 const church = place?.[0].startsWith('iglesia-');
 const routeGroup = place && nearbyRoutes.find((group) => (group[3] as readonly string[]).includes(place[0]));
