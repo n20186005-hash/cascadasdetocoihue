@@ -1,5 +1,45 @@
 export const nearbyPlaces = [
   [
+    "casa-museo-francisco-coloane",
+    "Av. Yungay 22, Quemchi",
+    "Casa Museo Francisco Coloane",
+    "Francisco Coloane House Museum",
+    "弗朗西斯科·科洛阿内纪念馆",
+    "Museo_Francisco_Coloane_Quemchi_CHILOE.JPG",
+    "Malissette",
+    "by-sa/3.0",
+    [
+      "El palafito junto a la biblioteca pública alberga una muestra sobre el escritor nacido en Quemchi. En el interior, fíjate en cómo los objetos domésticos y el documental sitúan su obra en el paisaje insular.",
+      "The stilt house beside the public library contains an exhibition about the Quemchi-born writer. Inside, look at how household objects and the documentary place his work in its island setting.",
+      "公共图书馆旁的高脚木屋展示这位出生于克姆奇的作家的生平。入馆后，留意生活器物与纪录片怎样把他的作品放回群岛生活的背景中。"
+    ],
+    [
+      "En Quemchi, dirígete a avenida Yungay 22, junto a la biblioteca pública. Mira el palafito desde el acceso y deja tiempo para el documental y el recorrido interior.",
+      "In Quemchi, head to Avenida Yungay 22, beside the public library. Take in the stilt house from the entrance and leave time for the documentary and the rooms inside.",
+      "抵达克姆奇后，前往公共图书馆旁的永盖大道22号。从入口看高脚木屋，再预留时间看纪录片和参观室内展览。"
+    ]
+  ],
+  [
+    "museo-de-dalcahue",
+    "Pedro Montt 40, Dalcahue",
+    "Museo Histórico Etnográfico de Dalcahue",
+    "Dalcahue Museum of History and Ethnography",
+    "达尔卡韦历史与民族志博物馆",
+    "Dalca_(reconstrucción).JPG",
+    "Lin linao",
+    "by-sa/2.5",
+    [
+      "Una reconstrucción de la dalca ayuda a imaginar cómo se navegaba entre las islas. Las colecciones del museo conectan la vida marítima con los oficios, la agricultura y las creencias chilotas.",
+      "A reconstructed dalca shows how islanders travelled by water. The museum’s collections connect seafaring with Chiloé’s crafts, farming and beliefs.",
+      "馆内复原的达尔卡舟让人看见岛民如何在群岛间往来。馆藏也把航海与奇洛埃的手工艺、农业和信仰联系起来。"
+    ],
+    [
+      "Desde la costanera de Dalcahue, sube a Pedro Montt 40 para entrar al museo. Recorre la colección y vuelve por la calle hacia la feria artesanal para comparar los objetos del museo con los oficios actuales.",
+      "From the Dalcahue waterfront, walk up to the museum entrance at Pedro Montt 40. Browse the collection, then head back towards the craft market to compare the museum objects with crafts made today.",
+      "从达尔卡韦滨水区步行到佩德罗蒙特街40号的博物馆入口。看完馆藏后，沿街返回手工艺市场，对照展柜里的器物与当代工艺。"
+    ]
+  ],
+  [
     "iglesia-de-tenaun",
     "Tenaún",
     "Iglesia de Tenaún",
@@ -631,7 +671,8 @@ export const nearbyRoutes = [
       "iglesia-de-san-juan",
       "iglesia-de-colo",
       "isla-aucar",
-      "isla-mechuque"
+      "isla-mechuque",
+      "casa-museo-francisco-coloane"
     ]
   ],
   [
@@ -642,6 +683,7 @@ export const nearbyRoutes = [
       "iglesia-de-dalcahue",
       "feria-artesanal-dalcahue",
       "costanera-dalcahue",
+      "museo-de-dalcahue",
       "humedal-curaco-de-velez",
       "iglesia-de-achao",
       "iglesia-de-quinchao",

@@ -1,6 +1,8 @@
 type Translation = readonly [string, string, string];
 
 export const nearbyBackground: Record<string, Translation> = {
+  "casa-museo-francisco-coloane": ["En 2010, para el centenario de Coloane, la comunidad trasladó la casa por mar mediante una minga. El edificio recuerda la arquitectura sobre pilotes y el trabajo colectivo que permite mover una vivienda entera.", "In 2010, for Coloane’s centenary, the community moved the house by sea in a minga. The building preserves a view of Chiloé’s stilt-house architecture and the collective work that can move an entire home.", "2010年科洛阿内诞辰百年时，当地居民以明加协作的方式从海上搬运木屋。建筑保留了奇洛埃高脚屋的形制，也体现了社区合力移动整座房屋的传统。"],
+  "museo-de-dalcahue": ["Fundado en 1985, el museo conserva piezas que cuentan la historia de las comunidades chonas, huilliches y criollas. La reapertura de 2026 incorporó mejoras de accesibilidad, nuevas terrazas y una pasarela exterior renovada.", "Founded in 1985, the museum preserves objects that tell the story of Chono, Huilliche and Creole communities. The 2026 reopening followed accessibility improvements, with new terraces and a refurbished exterior walkway.", "博物馆创办于1985年，馆藏讲述乔诺人、威利切人和克里奥尔社群的历史。2026年重新开放时，馆舍增设露台、翻新室外步道，并改善了无障碍设施。"],
   "iglesia-de-tenaun": [
     "Tenaún conserva la traza de un pueblo costero cuyo eje termina en el templo. Las dos torres laterales flanquean la torre mayor y cambian por completo el perfil habitual de las iglesias chilotas.",
     "Tenaún retains the layout of a coastal village whose main axis ends at the church. Two side towers flank the larger tower, giving it an unusual silhouette among Chiloé’s churches.",
@@ -159,6 +161,8 @@ export const nearbyBackground: Record<string, Translation> = {
 };
 
 export const nearbyManagement: Record<string, Translation> = {
+  "casa-museo-francisco-coloane": ["La Municipalidad de Quemchi administra la casa museo.", "The Municipality of Quemchi runs the house museum.", "故居博物馆由克姆奇市政府管理。"],
+  "museo-de-dalcahue": ["La Municipalidad de Dalcahue administra el museo.", "The Municipality of Dalcahue runs the museum.", "博物馆由达尔卡韦市政府管理。"],
   "isla-aucar": [
     "El Obispado de Ancud es propietario y el Conjunto Folclórico Aucar tiene el inmueble en comodato. Consulta los avisos de paso antes de cruzar.",
     "The Diocese of Ancud owns the site, and the Conjunto Folclórico Aucar holds it under a loan-for-use agreement. Follow the access notices before crossing.",

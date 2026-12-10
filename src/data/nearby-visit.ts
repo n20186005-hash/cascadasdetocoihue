@@ -60,6 +60,8 @@ export const visitProfiles = {
 type Profile = keyof typeof visitProfiles;
 
 export const profileByPlace: Record<string, Profile> = {
+  "casa-museo-francisco-coloane": 'venue',
+  "museo-de-dalcahue": 'venue',
   'isla-aucar': 'shore', 'humedal-curaco-de-velez': 'shore', 'feria-artesanal-dalcahue': 'venue',
   'costanera-dalcahue': 'shore', 'isla-mechuque': 'island', 'palafitos-gamboa': 'shore', 'mam-chiloe': 'venue',
   'costanera-chonchi': 'shore', 'parque-nacional-chiloe': 'trail', 'muelle-de-las-almas': 'trail',
@@ -68,6 +70,8 @@ export const profileByPlace: Record<string, Profile> = {
 };
 
 export const visitOverrides: Record<string, { hours?: Copy; fee?: Copy; source?: string }> = {
+  "casa-museo-francisco-coloane": { hours: ["El registro publica horarios de viernes y de fin de semana en meses seleccionados. Llega al menos 15 minutos antes del cierre para ver el documental.", "The museum register lists Friday hours and weekend openings in selected months. Arrive at least 15 minutes before closing to watch the documentary.", "博物馆名录列有周五以及部分月份的周末开放时间。想看纪录片，请至少在闭馆前15分钟抵达。"], fee: ["Entrada gratuita.", "Free admission.", "免费入馆。"], source: "https://www.registromuseoschile.cl/663/w3-article-53428.html" },
+  "museo-de-dalcahue": { hours: ["Consulta el horario vigente con el museo antes de subir desde la costanera.", "Check the current opening hours with the museum before walking up from the waterfront.", "从滨水区步行前往前，先向博物馆查询当日开放时间。"], fee: ["Entrada gratuita.", "Free admission.", "免费入馆。"], source: "https://www.registromuseoschile.cl/663/w3-article-91203.html" },
   'museo-regional-ancud': {
     hours: ['Martes a jueves de 10:00 a 17:30, viernes hasta las 16:30. Sábados de 10:00 a 16:00 en enero y febrero, y de 10:00 a 14:00 de marzo a diciembre.', 'Tuesday to Thursday 10:00–17:30 and Friday 10:00–16:30. Saturdays 10:00–16:00 in January and February, and 10:00–14:00 from March to December.', '周二至周四 10:00–17:30，周五 10:00–16:30。周六在 1–2 月为 10:00–16:00，3–12 月为 10:00–14:00。'],
     fee: ['Entrada gratuita.', 'Free admission.', '免费入馆。'],
@@ -107,6 +111,8 @@ export const lodgingByRoute: readonly Copy[] = [
 ];
 
 export const visitHighlights: Record<string, Copy> = {
+  "casa-museo-francisco-coloane": ["El palafito junto a la biblioteca pública alberga una muestra sobre el escritor nacido en Quemchi. En el interior, fíjate en cómo los objetos domésticos y el documental sitúan su obra en el paisaje insular.", "The stilt house beside the public library contains an exhibition about the Quemchi-born writer. Inside, look at how household objects and the documentary place his work in its island setting.", "公共图书馆旁的高脚木屋展示这位出生于克姆奇的作家的生平。入馆后，留意生活器物与纪录片怎样把他的作品放回群岛生活的背景中。"],
+  "museo-de-dalcahue": ["Una reconstrucción de la dalca ayuda a imaginar cómo se navegaba entre las islas. Las colecciones del museo conectan la vida marítima con los oficios, la agricultura y las creencias chilotas.", "A reconstructed dalca shows how islanders travelled by water. The museum’s collections connect seafaring with Chiloé’s crafts, farming and beliefs.", "馆内复原的达尔卡舟让人看见岛民如何在群岛间往来。馆藏也把航海与奇洛埃的手工艺、农业和信仰联系起来。"],
   "iglesia-de-tenaun": [
     "Colócate en el extremo de la calle para ver juntas las tres torres; desde el lateral se distingue mejor la profundidad del templo.",
     "Stand at the end of the street for all three towers together. Move to the side to read the church’s depth.",
