@@ -1,5 +1,6 @@
 ---
 import { museumGuides } from '../../../data/museum-guides';
+import { nearbyLogistics } from '../../../data/nearby-logistics';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../../config/attraction';
 import { nearbyBackground, nearbyCoordinates, nearbyManagement } from '../../../data/nearby-editorial';
@@ -72,7 +73,17 @@ const churchManagement = [
   '奇洛埃遗产教堂基金会协调世界遗产地的管理，教堂内部参观由当地礼拜堂委员会安排。',
 ];
 const management = place && (church ? churchManagement[language] : nearbyManagement[place[0]][language]);
-const visiting = place && place[9][language].match(lang === 'zh' ? /[^。！？]+[。！？]?/g : /[^.!?]+[.!?]?/g)?.map((step) => step.trim()).filter(Boolean);
+const routeText = place && place[9][language];
+const visiting = routeText ? [...new Intl.Segmenter(lang, { granularity: 'sentence' }).segment(routeText)]
+  .map(({ segment }) => segment.trim())
+  .filter(Boolean) : [];
+const access = place && (nearbyLogistics[place[0]]?.[language] ?? visiting[0]);
+const nearbyStops = places.filter((item) => item !== place && (routeGroup?.[3] as readonly string[] | undefined)?.includes(item[0]));
+const planning = {
+  es: ['Gestión', '¿Por dónde empiezo la visita?', '¿Qué otras paradas puedo hacer en este sector?'],
+  en: ['Management', 'Where should I start my visit?', 'What other stops can I make in this area?'],
+  zh: ['管理主体', '从哪里开始参观？', '同一线路还可以顺游哪些景点？'],
+}[lang];
 const sectionLabels = {
   es: ['Sobre este lugar', 'Historia y entorno', 'Arquitectura y fotografía', 'Paisaje y fotografía', 'Recorrido recomendado', '¿Quién gestiona el lugar y cómo se visita?', 'Ubicación y acceso', 'Coordenadas del sitio', 'Fuente de la información'],
   en: ['About this place', 'History and setting', 'Architecture and photography', 'Landscape and photography', 'Suggested route', 'Who looks after the site and how do I visit?', 'Location and access', 'Site coordinates', 'Information source'],
@@ -137,7 +148,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
       </nav>
       <header class="space-y-4">
         <h1 class="font-display text-3xl sm:text-5xl font-semibold">{title}</h1>
-        <p class="text-lg leading-relaxed">{place ? `${profile?.kind[language]} · ${location}, Chiloé` : description}</p>
+        <p class="text-lg leading-relaxed">{description}</p>
         {place && (
           <>
             <p class="text-sm leading-relaxed">{hours}</p>
@@ -190,6 +201,9 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
               <div><dt class="font-semibold">{labels.name}</dt><dd>{title}</dd></div>
               <div><dt class="font-semibold">{labels.type}</dt><dd>{profile.kind[language]}</dd></div>
               <div><dt class="font-semibold">{words[4]}</dt><dd>{location}, Chiloé, Los Lagos, Chile</dd></div>
+              <div><dt class="font-semibold">{planning[0]}</dt><dd>{management}</dd></div>
+              <div><dt class="font-semibold">{labels.hours}</dt><dd>{hours}</dd></div>
+              <div><dt class="font-semibold">{labels.prices}</dt><dd>{fee}</dd></div>
               {coords && <div><dt class="font-semibold">{sectionLabels[7]}</dt><dd>{coords.join(', ')} · <a class="underline" href="https://whc.unesco.org/en/list/971/maps/">UNESCO</a></dd></div>}
             </dl>
           </section>
@@ -204,7 +218,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section id="transport" class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.transport}</h2>
-            <p>{visiting?.[0]}</p>
+            <p>{access}</p>
             <a href={map} class="underline" style="color: var(--accent);">{labels.viewPlace}</a>
           </section>
           <section class="space-y-3">
@@ -234,6 +248,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
             <h2 class="font-display text-2xl font-semibold">{sectionLabels[6]}</h2>
+            <p>{access}</p>
             <p>{location}, Chiloé, Los Lagos, Chile</p>
             <a href={map} class="underline" style="color: var(--accent);">{words[7]} · {title}</a>
           </section>
@@ -246,6 +261,15 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
             <details><summary>{sectionLabels[5]}</summary><p>{management}</p></details>
             <details><summary>{labels.photoQuestion}</summary><p>{museum?.photo[language] ?? profile.photo[language]}</p></details>
             <details><summary>{labels.stayQuestion}</summary><p>{stay}</p></details>
+            <details><summary>{planning[1]}</summary><p>{access}</p></details>
+            {nearbyStops.length > 0 && (
+              <details>
+                <summary>{planning[2]}</summary>
+                <ul class="list-disc pl-5">
+                  {nearbyStops.map((stop) => <li><a class="underline" href={`/${lang}/cerca/${stop[0]}/`}>{stop[2 + language]}</a></li>)}
+                </ul>
+              </details>
+            )}
             {museum && <details><summary>{museum.question[language]}</summary><p>{museum.answer[language]}</p></details>}
             {church && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
           </section>
