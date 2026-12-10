@@ -1,4 +1,5 @@
 ---
+import { museumGuides } from '../../../data/museum-guides';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../../config/attraction';
 import { nearbyBackground, nearbyCoordinates, nearbyManagement } from '../../../data/nearby-editorial';
@@ -31,7 +32,8 @@ const mapEntrances: Record<string, string> = {
   'islotes-de-punihuil': 'Embarque Caleta Puñihuil, Ancud',
   'humedal-curaco-de-velez': 'Costanera Humedal Bahía Curaco de Vélez',
 };
-const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((mapEntrances[place[0]] ?? place[2] + ', ' + place[1]) + ', Chiloé, Chile')}`;
+const museum = place && museumGuides[place[0]];
+const map = place && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((museum?.map ?? mapEntrances[place[0]] ?? place[2] + ', ' + place[1]) + ', Chiloé, Chile')}`;
 const localPhotos = import.meta.glob('/public/images/nearby/*.jpg', { query: '?url' });
 const image = place && (localPhotos[`/public/images/nearby/${place[0]}.jpg`] ? `/images/nearby/${place[0]}.jpg` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(place[5])}?width=960`);
 const imageSource = place && `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place[5])}`;
@@ -153,6 +155,13 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </>
         )}
       </header>
+      {museum && (
+          <section aria-labelledby="about-place" class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
+            <h2 id="about-place" class="font-display text-2xl font-semibold">{({ es: 'Sobre', en: 'About', zh: '关于' })[lang]} {title}</h2>
+            <p>{management} {museum.architecture[language]}</p>
+            {official && <a class="text-sm underline" href={official[1]}>{sectionLabels[8]} · {official[0]}</a>}
+          </section>
+      )}
       {place && profile && (
         <>
           <section class="space-y-3">
@@ -161,18 +170,20 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.tips}</h2>
-            <p>{profile.tip[language]}</p>
+            <p>{museum?.tips[language] ?? profile.tip[language]}</p>
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.highlights}</h2>
             <p>{visitHighlights[place[0]][language]}</p>
             {church && <a href="https://whc.unesco.org/en/list/971/" class="underline">{labels.backgroundSource}</a>}
           </section>
+          {!museum && (
           <section aria-labelledby="about-place" class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
             <h2 id="about-place" class="font-display text-2xl font-semibold">{sectionLabels[0]}</h2>
             <p>{management}</p>
             {official && <a class="text-sm underline" href={official[1]}>{sectionLabels[8]} · {official[0]}</a>}
           </section>
+          )}
           <section class="rounded-2xl p-6 border space-y-3" style="background: var(--card-bg); border-color: var(--border-color);">
             <h2 class="font-display text-2xl font-semibold">{labels.basics}</h2>
             <dl class="grid sm:grid-cols-2 gap-4">
@@ -202,7 +213,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{sectionLabels[4]}</h2>
-            <ol class="list-decimal space-y-2 pl-6">{visiting?.map((step) => <li>{step}</li>)}</ol>
+            <ol class="list-decimal space-y-2 pl-6">{visiting?.map((step) => <li>{step}</li>)}{museum && <li>{museum.walk[language]}</li>}</ol>
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.cautions}</h2>
@@ -210,7 +221,7 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.photography}</h2>
-            <p>{profile.photo[language]}</p>
+            <p>{museum?.photo[language] ?? profile.photo[language]}</p>
           </section>
           <section class="space-y-3">
             <h2 class="font-display text-2xl font-semibold">{labels.stay}</h2>
@@ -233,8 +244,9 @@ const route = place ? `cerca/${place[0]}` : 'cerca';
             <details><summary>{labels.routeQuestion}</summary><p><a href={map} class="underline">{title} · {labels.viewPlace}</a></p></details>
             <details><summary>{profile.faq[language]}</summary><p>{profile.answer[language]}</p></details>
             <details><summary>{sectionLabels[5]}</summary><p>{management}</p></details>
-            <details><summary>{labels.photoQuestion}</summary><p>{profile.photo[language]}</p></details>
+            <details><summary>{labels.photoQuestion}</summary><p>{museum?.photo[language] ?? profile.photo[language]}</p></details>
             <details><summary>{labels.stayQuestion}</summary><p>{stay}</p></details>
+            {museum && <details><summary>{museum.question[language]}</summary><p>{museum.answer[language]}</p></details>}
             {church && <details><summary>{words[12]}</summary><p>{words[13]}</p></details>}
           </section>
         </>
